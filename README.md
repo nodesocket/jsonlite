@@ -16,9 +16,9 @@ JSONlite sandboxes the current working directory similar to SQLite. The JSONlite
   Benchmark [tests/set_1k.bash](https://github.com/nodesocket/jsonlite/blob/master/tests/set_1k.bash):
 
     # Mac Mini M4 Pro (48 GB memory)
-    json_reformat: 9s
-    jq: 10s
-    python -m json.tool: 37s
+    json_reformat: 4s
+    jq: 5s
+    python -m json.tool: 34s
 
 ## Installation
 
@@ -136,7 +136,7 @@ Usage: jsonlite command <command-specific-options>
 
 ````
 ➜ jsonlite version
-1.1.7
+1.2.0
 ````
 
 ### default
@@ -145,7 +145,7 @@ Usage: jsonlite command <command-specific-options>
 
 ```
 ➜ jsonlite
-JSONlite 1.1.7
+JSONlite 1.2.0
   json formatter: json_reformat (fastest)
   data directory: /tmp/jsonlite.data
 

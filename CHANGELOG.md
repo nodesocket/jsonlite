@@ -1,6 +1,10 @@
 CHANGELOG
 =========
 
+## 1.2.0 - *12/14/2026*
+
+- Performance improvments in set implementing concurrent json formatting and `uuidgen`. In tests source the library instead of calling via bash.
+
 ## 1.1.7 - *11/20/2026*
 
 - Update the tests to use random 128 byte strings as json payload instead of hard-coded JSON.

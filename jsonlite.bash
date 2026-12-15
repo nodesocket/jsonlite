@@ -18,7 +18,7 @@
 
 set -eo pipefail; [[ $TRACE ]] && set -x
 
-readonly VERSION="1.1.7"
+readonly VERSION="1.2.0"
 export JSONLITE_DATA_DIR=${JSONLITE_DATA_DIR:="$PWD/jsonlite.data"}
 
 jsonlite_version() {
@@ -78,25 +78,27 @@ jsonlite_set() {
     exit 4
   fi
 
-  local json_document
+  local json_document uuid
+  local -a formatter
 
-  # use the fastest json_reformat if available
   if command -v json_reformat > /dev/null 2>&1; then
-    json_document=$(echo "$value" | json_reformat)
-  # use the not-as-fast jq if available
+    formatter=(json_reformat)
   elif command -v jq > /dev/null 2>&1; then
-    json_document=$(echo "$value" | jq '.')
-  # fallback to the slowest python -m json.tool
+    formatter=(jq '.')
   else
-    json_document=$(echo "$value" | python -m json.tool)
+    formatter=(python -m json.tool)
   fi
+
+  # Generate the UUID while formatting, and only pass it back if uuidgen succeeds.
+  {
+    json_document=$("${formatter[@]}" <<< "$value") || return $?
+    IFS= read -r uuid || return 1
+    [[ -n "$uuid" ]] || return 1
+  } < <(uuid=$(uuidgen) && printf '%s\n' "$uuid") || return 1
 
   if [[ ! -d "$JSONLITE_DATA_DIR" ]]; then
     mkdir -p "$JSONLITE_DATA_DIR"
   fi
-
-  local uuid
-  uuid=$(uuidgen) || return 1
 
   echo "$json_document" > "$JSONLITE_DATA_DIR/$uuid"
   echo "$uuid"
